@@ -1,92 +1,85 @@
 import LocationOnIcon from '@mui/icons-material/LocationOn';
-import { Box, Typography } from '@mui/material';
+import { Box, Typography, IconButton } from '@mui/material';
 import SearchIcon from '@mui/icons-material/Search';
+import LightModeOutlinedIcon from '@mui/icons-material/LightModeOutlined';
+import DarkModeOutlinedIcon from '@mui/icons-material/DarkModeOutlined';
+import { useState } from 'react';
 
-const NavBar = () => {
+const NavBar = ({ mode, setMode }) => {
+
+    const handleMode = () => {
+        setMode((prev) => (prev === 'lightMode' ? 'darkMode' : 'lightMode'))
+    }
     return (
         <Box sx={{
-            // Applied background gradient matching the image
-            background: 'linear-gradient(180deg, #181818 0%, #202020 100%)',
-            borderBottom: '1px solid #282828', // Adds a subtle bottom border
-            color: '#FBFAF9',
+            background: 'linear-gradient(180deg, background.default 0%, background.default 100%)',
+            borderBottom: '1px solid #282828',
+            color: 'text,primary',
             display: 'flex',
             alignItems: 'center',
-            p: '16px 24px', // Standardized padding for navbar elements
+            p: '16px 24px',
             justifyContent: 'space-between',
             width: '100%',
             boxSizing: 'border-box',
         }}>
-            {/* Left side: Location and Date */}
             <Box sx={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: 1.5, // Space between the icon and text column
+                gap: 1.5,
             }}>
                 <LocationOnIcon sx={{ color: '#FDFDFD' }} />
 
                 <Box sx={{
                     display: 'flex',
                     flexDirection: 'column',
-                    // This tiny margin-left perfectly aligns the secondary text below the main text
                     ml: 0.5,
                 }}>
                     <Typography sx={{
                         fontSize: '18px',
-                        fontWeight: '500', // Bolded to match the reference
-                        color: '#FDFDFD'
+                        fontWeight: '500',
+                        color: 'text.primary'
                     }}>
-                        {/* Fixed typo in original request */}
                         Brooklyn, New York, USA
                     </Typography>
                     <Typography sx={{
-                        color: '#72706E',
-                        fontSize: '15px' // Slightly smaller to match secondary text
+                        color: 'text.secondary',
+                        fontSize: '15px'
                     }}>
                         Friday, January 4
                     </Typography>
                 </Box>
             </Box>
-
-            {/* Right side: Search and Download Container */}
             <Box sx={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: 2 // Space between the search button and the download button
+                gap: 2
             }}>
-                {/* Search Button Container */}
                 <Box sx={{
-                    bgcolor: '#303030', // New dark background color
-                    height: '40px', // Uniform height
-                    width: '40px', // Uniform width
-                    borderRadius: '50%',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center', // Centers the single icon perfectly
-                    cursor: 'pointer',
-                    border: '1px solid #383838', // Subtly lighter border
-                }}>
-                    <SearchIcon sx={{ color: '#E8E8E8' }} />
-                </Box>
-
-                {/* Download App Button Container */}
-                <Box sx={{
-                    bgcolor: '#303030',
-                    height: '40px',
-                    borderRadius: '20px', // Pill shape
+                    bgcolor: 'background.paper',
+                    height: '40px', width: '40px', borderRadius: '50%',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    p: '0 20px', // Proper padding inside the pill
                     cursor: 'pointer',
                     border: '1px solid #383838',
+                    color: 'text.primary'
                 }}>
-                    <Typography sx={{
-                        fontSize: '15px',
-                        color: '#E8E8E8'
-                    }}>
-                        Download App
-                    </Typography>
+                    <SearchIcon />
                 </Box>
+                < IconButton
+                    onClick={handleMode}
+                    sx={{
+                        width: '40px',
+                        height: '40px',
+                        border: '1px solid #383838',
+                        borderRadius: '50%',
+                        transition: 'all 0.2s ease',
+                        color: 'text.secondary',
+                        background: 'transparent'
+                    }}
+                >
+                    {mode === 'lightMode' ? <DarkModeOutlinedIcon variant sx={{ fontSize: '18px' }} /> : <LightModeOutlinedIcon sx={{ fontSize: '18px' }} />}
+                </IconButton >
             </Box>
         </Box>
     );

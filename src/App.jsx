@@ -1,23 +1,31 @@
-import { useState } from 'react'
+import { useState, useMemo } from 'react'
 import './App.css'
 import { Box } from '@mui/material'
 import NavBar from './components/navBar'
 import SideBar from './components/sideBar'
+import { getAppTheme } from './themeProvider/colorTheme'
+import { ThemeProvider } from '@mui/material'
 
 function App() {
 
+  const [mode, setMode] = useState('lightMode')
+  const theme = useMemo(() => getAppTheme(mode), [mode])
+
+
   return (
-    <Box sx={{
-      bgcolor: '#44423E',
-      height: '100vh',
-      display: 'flex',
-      width: '100%'
-    }}>
-      <SideBar />
-      <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
-        <NavBar />
+    <ThemeProvider theme={theme} mode={mode}>
+      <Box sx={{
+        bgcolor: 'background.default',
+        height: '100vh',
+        display: 'flex',
+        width: '100%'
+      }}>
+        <SideBar />
+        <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+          <NavBar mode={mode} setMode={setMode} />
+        </Box>
       </Box>
-    </Box>
+    </ThemeProvider>
   )
 }
 

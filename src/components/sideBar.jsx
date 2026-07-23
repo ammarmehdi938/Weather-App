@@ -19,33 +19,29 @@ const SideBar = () => {
 
     return (
         <Box sx={{
-            bgcolor: '#2A2923',
+            bgcolor: "background.paper",
             padding: '20px',
             display: 'flex',
             flexDirection: 'column',
             gap: 2,
             alignItems: 'center'
         }}>
-            <Avatar>AM</Avatar>
+            <Avatar sx={{
+                color: 'text.secondary',
+                bgcolor: '#4A4943'
+            }}>AM</Avatar>
             <Box component='ul'
                 sx={{
                     listStyle: 'none',
                     display: 'flex',
                     flexDirection: 'column',
-                    // gap: '5'
                 }}>
                 {LiItems.map((i) => {
                     const isSelected = selectedList === i.id;
                     return (
-                        <Box component='li'
-                            sx={{
-                                // display: 'flex',
-                                // gap: 5
-                                // mt: '10'
-                            }}>
+                        <Box component='li'>
                             <IconButton onClick={() => setSelectedList(i.id)}
                                 sx={{
-                                    // Dynamic background based on selection
                                     bgcolor: isSelected ? '#4A4943' : 'transparent',
                                     borderRadius: '16px',
                                     padding: '12px',
@@ -56,7 +52,7 @@ const SideBar = () => {
                                 }}
                             >
                                 {<i.icon sx={{
-                                    color: isSelected ? '#FFFFFF' : '#9E9C98',
+                                    color: isSelected ? 'text.primary' : 'text.secondary',
                                     fontSize: '32px'
                                 }} />}
                             </IconButton>
