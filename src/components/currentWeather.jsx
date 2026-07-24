@@ -6,7 +6,6 @@ const CurrentWeather = () => {
 
     return (
         <Box className={classes.weatherCard}>
-            {/* Left Column: Temperature and Weather Info */}
             <Box sx={{
                 display: 'flex',
                 flexDirection: 'column',

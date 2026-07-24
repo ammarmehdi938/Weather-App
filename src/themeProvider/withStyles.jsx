@@ -40,6 +40,54 @@ export const ClassesBasedStyle = makeStyles()((theme) => {
             padding: '6px 16px',
             borderRadius: '20px',
             backdropFilter: 'blur(5px)',
+        },
+
+        hourUl: {
+            listStyle: 'none',
+            display: 'flex',
+            height: '150px',
+            maxWidth: '800px',
+            width: '100%',
+            borderRadius: '24px',
+        },
+        dailyBasedUl: {
+            listStyle: 'none',
+            display: 'flex',
+            height: '150px',
+            maxWidth: '800px',
+            width: '100%',
+            borderRadius: '24px',
+        },
+        LiveConditionChart: {
+            listStyle: 'none',
+            display: 'flex',
+            height: '230px',
+            maxWidth: '800px',
+            width: '100%',
+            borderRadius: '24px',
+        },
+        RecentSearched: {
+            width: "100%",
+            maxWidth: 480,
+            bgcolor: "background.paper",
+            borderRadius: "24px",
+            padding: "24px",
+            boxSizing: "border-box",
+        },
+        WindMap: {
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            padding: '24px',
+            borderRadius: '24px',
+            backgroundPosition: 'center',
+            width: '100%',
+            boxSizing: 'border-box',
+
         }
+
+
+
+
     };
 });
