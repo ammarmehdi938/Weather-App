@@ -27,7 +27,7 @@ const NavBar = ({ mode, setMode }) => {
                 alignItems: 'center',
                 gap: 1.5,
             }}>
-                <LocationOnIcon sx={{ color: '#FDFDFD' }} />
+                <LocationOnIcon sx={{ color: 'text.primary' }} />
 
                 <Box sx={{
                     display: 'flex',
